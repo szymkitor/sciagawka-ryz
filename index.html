@@ -20,10 +20,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #2b78b8;outline-offse
 .opt button[aria-pressed=true]{background:#ffd75e;border-color:#12382a}
 .seg button{flex:1 1 auto;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:#12281e;font-size:15px;font-weight:600}
 .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(18,56,42,.3)}
-.t{border-collapse:separate;border-spacing:0;overflow:clip}
-.t th,.t td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid #d5e0d6;font-weight:400;font-size:15px;line-height:1.4}
-.t thead th,.t tbody th{font-weight:700;font-size:16px}
-.t b{font-size:19px;white-space:nowrap}
 @media (max-width:760px){.nav{flex-direction:row;flex-wrap:wrap;gap:8px}.nav button{min-height:44px;padding:0 13px;font-size:16px;background:#e0eae1}.nav svg{display:none}}
 </style>
 </head>
@@ -63,11 +59,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #2b78b8;outline-offse
 <sc-for list="{{ rices }}" as="r" hint-placeholder-count="10">
 <button type="button" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}"><svg width="40" height="16" aria-hidden="true"><use href="{{ r.shape }}" fill="{{ r.fill }}" stroke="{{ r.line }}"></use></svg><span>{{ r.name }}</span></button>
 </sc-for>
-<button type="button" aria-pressed="{{ isCompare }}" onClick="{{ pickCompare }}"><svg class="i" width="40" height="20" viewBox="0 0 40 24" aria-hidden="true"><path d="M8 5h24M8 12h24M8 19h24"></path></svg><span>Porównanie</span></button>
 </nav>
 
 <main style="flex: 999 1 560px; min-width: 0">
-<sc-if value="{{ isRecipe }}" hint-placeholder-val="{{ true }}">
 <div>
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 36px; line-height: 1.1">{{ riceName }}</h2>
 <p style="margin: 6px 0 18px; font-size: 17px; line-height: 1.45; color: #324a3e">{{ riceAbout }}</p>
@@ -105,28 +99,6 @@ button:focus-visible,input:focus-visible{outline:3px solid #2b78b8;outline-offse
 <div><b>Zostało?</b> Schłodź w ciągu godziny, trzymaj w lodówce i zjedz następnego dnia, dobrze podgrzany.</div>
 </div>
 </div>
-</sc-if>
-<sc-if value="{{ isCompare }}" hint-placeholder-val="{{ false }}">
-<div style="background: #fff; border-radius: 16px; padding: 26px clamp(16px, 3vw, 32px) 30px">
-<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Porównanie</h2>
-<p style="margin: 6px 0 18px; font-size: 16px; line-height: 1.45; color: #3d5147">Woda na {{ forGrams }} suchego ryżu, gotowanie klasyczne.</p>
-<table class="t" style="width: 100%">
-<thead><tr><th scope="col" style="width: 26%">Ryż</th><th scope="col" style="width: 40%">Z moczeniem</th><th scope="col" style="width: 34%">Bez moczenia</th></tr></thead>
-<tbody>
-<tr><th scope="row">Basmati</th><td><b>{{ c.basmati_m }}</b><br>mocz 20–30 min, gotuj 10–12 min</td><td><b>{{ c.basmati_b }}</b><br>gotuj 15 min</td></tr>
-<tr><th scope="row">Jaśminowy</th><td>nie trzeba</td><td><b>{{ c.jasminowy_b }}</b><br>gotuj 12–15 min</td></tr>
-<tr><th scope="row">Biały</th><td><b>{{ c.bialy_m }}</b><br>mocz 30 min, gotuj 12 min</td><td><b>{{ c.bialy_b }}</b><br>gotuj 15–18 min</td></tr>
-<tr><th scope="row">Do sushi</th><td><b>{{ c.sushi_m }}</b><br>mocz 30 min, gotuj 12 min</td><td>nie pomijaj moczenia</td></tr>
-<tr><th scope="row">Kleisty</th><td><b>na parze</b><br>mocz 4–8 godz., paruj 20–25 min</td><td>nie pomijaj moczenia</td></tr>
-<tr><th scope="row">Parboiled</th><td>nie trzeba</td><td><b>{{ c.parboiled_b }}</b><br>gotuj 20 min</td></tr>
-<tr><th scope="row">Brązowy</th><td><b>{{ c.brazowy_m }}</b><br>mocz 8 godz., gotuj 30–35 min</td><td><b>{{ c.brazowy_b }}</b><br>gotuj 40–45 min</td></tr>
-<tr><th scope="row">Czerwony</th><td><b>{{ c.czerwony_m }}</b><br>mocz 1–2 godz., gotuj 30 min</td><td><b>{{ c.czerwony_b }}</b><br>gotuj 40 min</td></tr>
-<tr><th scope="row">Czarny</th><td><b>{{ c.czarny_m }}</b><br>mocz 4–8 godz., gotuj 30 min</td><td><b>{{ c.czarny_b }}</b><br>gotuj 45–50 min</td></tr>
-<tr><th scope="row">Dziki</th><td><b>{{ c.dziki_m }}</b><br>mocz 8 godz., gotuj 30–45 min</td><td><b>{{ c.dziki_b }}</b><br>gotuj 45–55 min</td></tr>
-</tbody>
-</table>
-</div>
-</sc-if>
 </main>
 </div>
 </div>
@@ -138,95 +110,98 @@ class DCLogic {
   constructor() { this.props = {}; }
   setState(s) { Object.assign(this.state, s); draw(); }
 }
-const P = (n) => ['pl', 'Płucz ' + n, 'Zalej zimną wodą, zamieszaj ręką i odlej mętną wodę.'];
-const M = (t, cold) => ['mo', 'Mocz ' + t, cold ? 'W świeżej, zimnej wodzie, w lodówce.' : 'W świeżej, zimnej wodzie.'];
-const O = ['od', 'Odcedź', 'Dobrze osącz na sitku, żeby nie dolać wody do odmierzonej porcji.'];
-const Z = (ml) => ['za', 'Zagotuj', 'Wlej [' + ml + ' ml] wody, dodaj [1.5 g] soli i [5 g] masła. Doprowadź do wrzenia.'];
-const G = (t) => ['go', 'Gotuj ' + t, 'Przykryj, skręć ogień na najmniejszy i nie podnoś pokrywki.'];
-const S = (t) => ['st', 'Odstaw na ' + t, 'Wyłącz ogień i nie zdejmuj pokrywki.'];
-const W = ['wi', 'Rozluźnij widelcem', 'Delikatnie, żeby nie zgnieść ziaren.'];
+const P = (n) => ['pl', 'Płucz ' + n, 'Wsyp [100 g] suchego ryżu do miski i zalej zimną wodą. Przemieszaj ręką i odlej mętną wodę.' + (n === '1 raz' ? '' : ' Zrób tak ' + n + ', za każdym razem ze świeżą wodą.')];
+const M = (t, cold) => ['mo', 'Mocz ' + t, 'Zalej wypłukany ryż w misce świeżą, zimną wodą, 2–3 cm ponad ziarna. ' + (cold ? 'Wstaw miskę do lodówki.' : 'Zostaw na blacie.')];
+const O = ['od', 'Odcedź ryż na sitku', 'Przelej zawartość miski przez gęste sitko. Potrząśnij nim i zostaw ryż na 5 minut, żeby ociekł.'];
+const DRY = ['od', 'Osącz ryż do sucha', 'Przelej zawartość miski przez gęste sitko i zostaw na nim ryż na 15–20 minut. Mokry będzie się gotował zamiast smażyć.'];
+const Z = (ml, extra) => ['za', 'Przesyp ryż do garnka i zagotuj', 'Wsyp odcedzony ryż do garnka. Wlej [' + ml + ' ml] zimnej wody' + (extra === undefined ? ', dodaj [1.5 g] soli i [5 g] masła' : extra) + '. Zamieszaj raz i podgrzewaj bez pokrywki na dużym ogniu, aż woda zacznie wrzeć.'];
+const G = (t) => ['go', 'Przykryj garnek i gotuj ' + t, 'Gdy woda zawrze, od razu zakryj garnek szczelnie pokrywką i zmniejsz ogień do najmniejszego. Licz czas od tej chwili. Nie podnoś pokrywki i nie mieszaj.'];
+const S = (t) => ['st', 'Odstaw garnek na ' + t, 'Zdejmij garnek z ognia i zostaw zamknięty. Ryż dojdzie w parze.'];
+const W = ['wi', 'Rozluźnij ryż widelcem', 'Zdejmij pokrywkę i przemieszaj ryż w garnku delikatnie widelcem, od brzegów do środka. Podawaj od razu.'];
 const ratio = (ml) => '1 : ' + String(ml / 100).replace('.', ',');
 const water = (ml) => ['Woda', '[' + ml + ' ml]', ratio(ml)];
 const time = (t, n) => ['Gotowanie', t, n || 'pod pokrywką'];
 const salt = ['Sól', '[1.5 g]', ''];
 const butter = ['Masło', '[5 g]', 'lub olej'];
 const LOTS = [['Woda', '[1000 ml]', 'potem ją odlejesz'], ['Sól', '[10 g]', 'do wody']];
-const BOIL = ['za', 'Zagotuj dużo wody', 'Około [1000 ml] wody i [10 g] soli, jak na makaron.'];
+const BOIL = ['za', 'Zagotuj wodę w dużym garnku', 'Wlej do garnka [1000 ml] wody, dodaj [10 g] soli i zagotuj na dużym ogniu. Odcedzony ryż czeka w tym czasie na sitku.'];
+const COOK = (t, how) => ['go', 'Wsyp ryż do wrzątku i gotuj ' + t, 'Przesyp ryż z sitka do wrzącej wody i zamieszaj, żeby nie przywarł do dna. Gotuj bez pokrywki na średnim ogniu. ' + how];
+const POUR = (then) => ['od', 'Odcedź ugotowany ryż', 'Przelej całą zawartość garnka przez sitko nad zlewem i dobrze potrząśnij. ' + then];
+const PARUJ = ['pa', 'Paruj ryż 20–25 minut', 'W dolnym garnku zagotuj 3–4 cm wody. Wyłóż koszyk do gotowania na parze gazą i rozłóż na niej odcedzony ryż równą warstwą. Ustaw koszyk nad wrzątkiem, tak żeby woda nie dotykała ryżu, i przykryj pokrywką. Po 10–12 minutach odwróć ryż na drugą stronę.'];
 const plain = (r, soak, ml, t, rest, end) => ({
   stats: [water(ml), time(t), salt, butter],
   steps: [P(r)].concat(soak ? [soak] : [], [O, Z(ml), G(t.replace(' min', ' minut')), S(rest)], end || [], [W]),
 });
-const DRAIN = [['od', 'Odlej nadmiar wody', 'Dziki ryż jest gotowy, gdy ziarna zaczynają pękać.']];
+const DRAIN = [['od', 'Odlej resztę wody', 'Ryż jest gotowy, gdy ziarna zaczynają pękać. Jeśli w garnku została woda, przelej wszystko przez sitko i wsyp ryż z powrotem.']];
 const RICE = [
   { id: 'basmati', name: 'Basmati', about: 'Długi, sypki i pachnący. Najlepszy do curry.', grain: ['long', '#f4ecd6', '#8f8259'],
     best: 'm', m: plain('3–4 razy', M('20–30 minut'), 150, '10–12 min', '10 minut'), b: plain('3–4 razy', null, 175, '15 min', '10 minut'),
     dishes: [
       { name: 'Pulao', about: 'Indyjski pilaw z przyprawami.', stats: [water(150), time('12 min'), salt, ['Masło', '[5 g]', 'lub ghee']],
-        steps: [P('3–4 razy'), M('30 minut'), ['od', 'Osącz bardzo dobrze', 'Mokry ryż będzie się gotował zamiast smażyć.'], ['sm', 'Podsmaż 2–3 minuty', 'Rozgrzej [5 g] masła lub ghee z przyprawami, wsyp ryż i mieszaj.'], ['za', 'Zalej wrzątkiem', 'Wlej [150 ml] wrzącej wody i dodaj [1.5 g] soli.'], G('12 minut'), S('10 minut'), W] },
+        steps: [P('3–4 razy'), M('30 minut'), DRY, ['sm', 'Podsmaż ryż 2–3 minuty', 'W garnku z grubym dnem rozpuść na średnim ogniu [5 g] masła lub ghee. Wrzuć przyprawy, a gdy zapachną, wsyp osączony ryż i delikatnie mieszaj, aż ziarna będą błyszczące.'], ['za', 'Zalej ryż wrzątkiem', 'Do garnka z podsmażonym ryżem wlej [150 ml] wrzącej wody i dodaj [1.5 g] soli. Zamieszaj raz i poczekaj, aż znowu zawrze.'], G('12 minut'), S('10 minut'), W] },
       { name: 'Biryani', about: 'Ryż dochodzi w garnku, ułożony warstwami z sosem.', stats: [LOTS[0], ['Gotowanie', '5–6 min', 'potem 20 min z sosem'], LOTS[1]],
-        steps: [P('3–4 razy'), M('30 minut'), ['od', 'Odcedź', 'Odlej wodę z moczenia.'], BOIL, ['go', 'Gotuj 5–6 minut', 'Bez pokrywki. Środek ziarna ma być jeszcze twardy.'], ['od', 'Odcedź od razu', 'Ryż dojdzie później w parze.'], ['st', 'Ułóż warstwami i trzymaj 20 minut', 'Na przemian z gorącym sosem, szczelnie przykryte, na małym ogniu.']] },
+        steps: [P('3–4 razy'), M('30 minut'), O, BOIL, COOK('5–6 minut', 'Ziarno ma być miękkie z wierzchu, a w środku jeszcze twarde.'), POUR('Zrób to od razu, bo ryż ma pozostać niedogotowany.'), ['sm', 'Ułóż warstwy', 'Na dno garnka z grubym dnem wyłóż gorący, gotowy sos z mięsem lub warzywami. Na nim rozłóż równo odcedzony ryż i nie mieszaj.'], ['go', 'Przykryj i trzymaj na ogniu 20 minut', 'Zakryj garnek szczelnie pokrywką i ustaw najmniejszy ogień. Ryż dojdzie w parze z sosu.'], ['st', 'Odstaw garnek na 10 minut', 'Zdejmij garnek z ognia, nie otwierając go. Nabieraj łyżką od samego dna, żeby złapać obie warstwy.']] },
     ] },
   { id: 'jasminowy', name: 'Jaśminowy', about: 'Pachnący i lekko klejący. Nie trzeba go moczyć.', grain: ['mid', '#fbf8ee', '#8f8259'],
     best: 'b', b: plain('2–3 razy', null, 125, '12–15 min', '10 minut'),
     dishes: [
-      { name: 'Smażony', about: 'Ugotuj go dzień wcześniej, wtedy się nie sklei.', stats: [water(110), time('12 min'), ['Sól', 'bez', 'doprawisz na patelni']],
-        steps: [P('2–3 razy'), O, ['za', 'Zagotuj', 'Wlej [110 ml] wody i doprowadź do wrzenia.'], G('12 minut'), S('10 minut'), ['st', 'Schłodź do następnego dnia', 'Rozłóż płasko, wystudź w ciągu godziny i wstaw do lodówki.'], ['sm', 'Smaż zimny', 'Na mocnym ogniu, aż będzie gorący w całości. Dopraw na patelni.']] },
+      { name: 'Smażony', about: 'Ugotuj ryż dzień wcześniej, wtedy się nie sklei.', stats: [water(110), time('12 min'), ['Sól', 'bez', 'doprawisz na patelni']],
+        steps: [P('2–3 razy'), O, Z(110, ', bez soli i masła'), G('12 minut'), S('10 minut'), ['st', 'Schłodź ryż do następnego dnia', 'Wyłóż ryż z garnka cienką warstwą na płaski talerz lub blachę. Wystudź go w ciągu godziny, przykryj i wstaw do lodówki.'], ['sm', 'Usmaż zimny ryż', 'Następnego dnia rozgrzej mocno olej na dużej patelni lub w woku. Wsyp zimny ryż, rozbij grudki łopatką i smaż, mieszając, aż cały będzie gorący. Na koniec dopraw, na przykład sosem sojowym.']] },
       { name: 'Kokosowy', about: 'Do curry i grillowanych dań.', stats: [['Woda', '[70 ml]', ''], ['Mleko kokosowe', '[70 ml]', ''], time('15 min'), salt],
-        steps: [P('2–3 razy'), O, ['za', 'Zagotuj, mieszając', 'Wlej [70 ml] wody i [70 ml] mleka kokosowego, dodaj [1.5 g] soli. Mleko łatwo przywiera.'], G('15 minut'), S('10 minut'), W] },
+        steps: [P('2–3 razy'), O, ['za', 'Przesyp ryż do garnka i zagotuj', 'Wsyp odcedzony ryż do garnka. Wlej [70 ml] wody i [70 ml] mleka kokosowego, dodaj [1.5 g] soli. Podgrzewaj bez pokrywki na średnim ogniu i mieszaj po dnie, aż zacznie wrzeć, bo mleko łatwo przywiera.'], G('15 minut'), S('10 minut'), W] },
     ] },
   { id: 'bialy', name: 'Biały', about: 'Zwykły długoziarnisty, na co dzień do obiadu.', grain: ['mid', '#ffffff', '#7d8a82'],
     best: 'b', m: plain('2–3 razy', M('30 minut'), 165, '12 min', '10 minut'), b: plain('2–3 razy', null, 190, '15–18 min', '10 minut'),
     dishes: [
       { name: 'Pilaw', about: 'Sypki, podsmażony na maśle.', stats: [water(175), time('15–18 min'), salt, butter],
-        steps: [P('2–3 razy'), ['od', 'Osącz bardzo dobrze', 'Mokry ryż będzie się gotował zamiast smażyć.'], ['sm', 'Podsmaż 3–4 minuty', 'Na [5 g] masła, aż ziarna będą szkliste.'], ['za', 'Zalej wrzątkiem', 'Wlej [175 ml] wrzącej wody i dodaj [1.5 g] soli. Zamieszaj raz.'], G('15–18 minut'), S('10 minut'), W] },
+        steps: [P('2–3 razy'), DRY, ['sm', 'Podsmaż ryż 3–4 minuty', 'W garnku z grubym dnem rozpuść na średnim ogniu [5 g] masła. Wsyp osączony ryż i mieszaj, aż ziarna będą szkliste.'], ['za', 'Zalej ryż wrzątkiem', 'Do garnka z podsmażonym ryżem wlej [175 ml] wrzącej wody i dodaj [1.5 g] soli. Zamieszaj raz i poczekaj, aż znowu zawrze.'], G('15–18 minut'), S('10 minut'), W] },
       { name: 'Do zupy i sałatki', about: 'Gotowany jak makaron, nie skleja się.', stats: [LOTS[0], time('12–14 min', 'bez pokrywki'), LOTS[1]],
-        steps: [P('2–3 razy'), BOIL, ['go', 'Gotuj 12–14 minut', 'Bez pokrywki, aż będzie miękki.'], ['od', 'Odcedź', 'Do zupy dodaj dopiero na talerzu, żeby nie napęczniał.']] },
+        steps: [P('2–3 razy'), O, BOIL, COOK('12–14 minut', 'Spróbuj ziarna po 12 minutach: ma być miękkie w środku.'), POUR(''), ['wi', 'Podaj', 'Do zupy: nałóż ryż do talerza i dopiero wtedy zalej zupą, bo w garnku napęcznieje. Do sałatki: rozłóż go na talerzu, wystudź i dopiero wymieszaj z resztą.']] },
     ] },
   { id: 'sushi', name: 'Do sushi', about: 'Krótki i klejący. Zawsze go mocz, inaczej ugotuje się nierówno.', grain: ['short', '#ffffff', '#7d8a82'],
-    best: 'm', m: { stats: [water(135), time('12 min'), ['Sól', 'bez', '']], steps: [P('4–5 razy'), M('30 minut'), O, ['za', 'Zagotuj', 'Wlej [135 ml] wody i doprowadź do wrzenia.'], G('12 minut'), S('15 minut'), ['wi', 'Przemieszaj łopatką', 'Delikatnie, od dołu.']] },
     dishes: [
       { name: 'Sushi i maki', about: 'Z zaprawą octową.', stats: [water(135), time('12 min'), ['Ocet ryżowy', '[15 ml]', 'do zaprawy'], ['Cukier', '[5 g]', 'do zaprawy'], ['Sól', '[1.5 g]', 'do zaprawy']],
-        steps: [P('4–5 razy'), M('30 minut'), O, ['za', 'Zagotuj', 'Wlej [135 ml] wody, bez soli, i doprowadź do wrzenia.'], G('12 minut'), S('15 minut'), ['mo', 'Zrób zaprawę', 'Podgrzej [15 ml] octu ryżowego z [5 g] cukru i [1.5 g] soli, aż się rozpuszczą.'], ['wi', 'Wmieszaj zaprawę', 'Do gorącego ryżu, krojąc go łopatką. Studź, wachlując.']] },
+        steps: [P('4–5 razy'), M('30 minut'), O, Z(135, ', bez soli i masła'), G('12 minut'), S('15 minut'), ['mo', 'Zrób zaprawę', 'Gdy ryż odpoczywa, wlej do małego rondelka [15 ml] octu ryżowego, dodaj [5 g] cukru i [1.5 g] soli. Podgrzewaj na małym ogniu i mieszaj, aż się rozpuszczą. Nie gotuj.'], ['wi', 'Wmieszaj zaprawę w ryż', 'Przełóż gorący ryż z garnka do szerokiej miski. Polej go równo zaprawą i mieszaj łopatką, tnąc i odwracając, żeby nie zgnieść ziaren.'], ['st', 'Wystudź ryż', 'Wachluj ryż w misce, aż będzie letni. Do czasu zwijania przykryj go wilgotną ściereczką.']] },
       { name: 'Onigiri', about: 'Kulki ryżowe, także do misek z dodatkami.', stats: [water(145), time('12 min'), ['Sól', 'na dłonie', '']],
-        steps: [P('4–5 razy'), M('30 minut'), O, ['za', 'Zagotuj', 'Wlej [145 ml] wody i doprowadź do wrzenia.'], G('12 minut'), S('15 minut'), ['wi', 'Lep jeszcze ciepły', 'Zwilż dłonie i posyp je solą.']] },
+        steps: [P('4–5 razy'), M('30 minut'), O, Z(145, ', bez soli i masła'), G('12 minut'), S('15 minut'), ['wi', 'Przełóż ryż do miski', 'Przemieszaj go łopatką i odczekaj kilka minut, aż nie będzie parzył w dłonie.'], ['mo', 'Ulep kulki', 'Zwilż dłonie wodą i posyp je szczyptą soli. Nabierz garść ciepłego ryżu, włóż nadzienie do środka i ściśnij w kulkę lub trójkąt.']] },
     ] },
   { id: 'kleisty', name: 'Kleisty', about: 'Na etykiecie: glutinous albo sticky rice. To nie jest ryż do sushi.', grain: ['mid', '#ffffff', '#7d8a82'],
-    best: 'm', m: { stats: [['Woda', 'na parze', 'nie zalewasz ryżu'], ['Parowanie', '20–25 min', 'pod pokrywką'], ['Sól', 'bez', '']], steps: [P('3–4 razy'), M('4–8 godzin', true), ['od', 'Odcedź', 'Dobrze osącz na sitku.'], ['pa', 'Paruj 20–25 minut', 'Rozłóż ryż na gazie w koszyku nad wrzącą wodą. Odwróć go w połowie czasu.'], ['st', 'Odstaw na 5 minut', 'Pod przykryciem, bo szybko wysycha.']] },
+    best: 'm', m: { stats: [['Woda', 'na parze', 'nie zalewasz ryżu'], ['Parowanie', '20–25 min', 'pod pokrywką'], ['Sól', 'bez', '']], steps: [P('3–4 razy'), M('4–8 godzin', true), O, PARUJ, ['st', 'Odstaw ryż na 5 minut', 'Przełóż ryż z koszyka do miski i przykryj go, bo szybko wysycha. Podawaj ciepły.']] },
     dishes: [
       { name: 'Mango sticky rice', about: 'Tajski deser. Ze 100 g ryżu wychodzą 2 porcje.', stats: [['Mleko kokosowe', '[90 ml]', 'do ryżu'], ['Cukier', '[30 g]', ''], ['Sól', '[1 g]', 'i szczypta do sosu'], ['Mleko kokosowe', '[40 ml]', 'na sos'], ['Skrobia', '[1 g]', 'na sos'], ['Mango', '1 sztuka', 'na 100 g ryżu']],
-        steps: [P('3–4 razy'), M('4–8 godzin', true), ['od', 'Odcedź', 'Dobrze osącz na sitku.'], ['pa', 'Paruj 20–25 minut', 'Na gazie w koszyku nad wrzącą wodą. Odwróć w połowie czasu.'], ['za', 'Podgrzej słodkie mleko', '[90 ml] mleka kokosowego, [30 g] cukru i [1 g] soli. Mieszaj, aż cukier się rozpuści, nie gotuj.'], ['st', 'Połącz i odstaw na 20–30 minut', 'Wymieszaj gorący ryż z ciepłym mlekiem i przykryj, aż wszystko wchłonie.'], ['za', 'Zrób sos', 'Rozmieszaj [1 g] skrobi w łyżce zimnego mleka. Resztę z [40 ml] podgrzej ze szczyptą soli, wlej skrobię i mieszaj, aż zgęstnieje.'], ['wi', 'Podaj z mango', 'Polej sosem i posyp prażonym sezamem.']] },
+        steps: [P('3–4 razy'), M('4–8 godzin', true), O, PARUJ, ['za', 'Podgrzej słodkie mleko', 'Pod koniec parowania wlej do rondelka [90 ml] mleka kokosowego, dodaj [30 g] cukru i [1 g] soli. Podgrzewaj na małym ogniu i mieszaj, aż cukier się rozpuści. Nie gotuj.'], ['st', 'Połącz ryż z mlekiem i odstaw na 20–30 minut', 'Przełóż gorący ryż z koszyka do miski, wlej ciepłe słodkie mleko i wymieszaj. Przykryj miskę i zostaw, aż ryż wchłonie całe mleko.'], ['za', 'Zrób sos', 'Odmierz [40 ml] mleka kokosowego. Łyżkę zimnego mleka wymieszaj w kubku z [1 g] skrobi. Resztę podgrzej w rondelku ze szczyptą soli, wlej mleko ze skrobią i mieszaj na małym ogniu, aż zgęstnieje.'], ['wi', 'Podaj z mango', 'Obierz mango i pokrój w plastry. Nałóż ryż na talerz, obok ułóż mango, polej ryż sosem i posyp prażonym sezamem.']] },
     ] },
   { id: 'parboiled', name: 'Parboiled', about: 'Podgotowany parą, nie skleja się. Nie trzeba go moczyć.', grain: ['mid', '#efc969', '#8a6414'],
     best: 'b', b: plain('1 raz', null, 250, '20 min', '5 minut'),
     dishes: [
       { name: 'Pilaw', about: 'Mniej wody niż w klasycznym, bo ziarna mają zostać sypkie i jędrne.', stats: [water(200), ['Woda na zapas', '[15 ml]', 'przy małej porcji więcej'], time('20 min'), salt, ['Masło', '[5 g]', '']],
-        steps: [['pl', 'Płucz', 'Aż woda będzie prawie czysta.'], ['od', 'Odsączaj 20 minut na sicie', 'Mokry ryż się nie podsmaży.'], ['za', 'Zagotuj wodę', '[200 ml] wody z [1.5 g] soli. Obok trzymaj [15 ml] gorącej wody na zapas.'], ['sm', 'Podsmażaj 5–7 minut', 'Na [5 g] masła, w szerokim garnku z grubym dnem, aż ryż będzie suchy, szklisty i pachnący.'], ['za', 'Zalej wrzącą wodą', 'Zamieszaj tylko raz.'], ['go', 'Gotuj 20 minut', 'Szczelnie przykryty, na najmniejszym ogniu. Po 15 minutach szybko zajrzyj. Jeśli jest twardy i suchy, dolej wody z zapasu.'], S('10 minut'), ['wi', 'Spulchnij widelcem', 'Ziarna zostaną sypkie.']] },
+        steps: [['pl', 'Płucz, aż woda będzie prawie czysta', 'Wsyp [100 g] suchego ryżu do miski, zalej zimną wodą, przemieszaj ręką i odlej mętną wodę. Powtarzaj ze świeżą wodą.'], ['od', 'Odsączaj ryż 20 minut na sicie', 'Przelej zawartość miski przez gęste sito i zostaw na nim ryż. Mokry się nie podsmaży, tylko zacznie gotować.'], ['za', 'Zagotuj wodę w osobnym garnku', 'Wlej [200 ml] wody, dodaj [1.5 g] soli i zagotuj. Obok przygotuj [15 ml] gorącej wody na zapas.'], ['sm', 'Podsmażaj ryż 5–7 minut', 'W szerokim garnku z grubym dnem rozpuść na średnim ogniu [5 g] masła. Wsyp odsączony ryż z sita i mieszaj, aż będzie suchy, szklisty i pachnący.'], ['za', 'Zalej ryż wrzącą wodą', 'Wlej osoloną, wrzącą wodę do garnka z podsmażonym ryżem. Zamieszaj tylko raz i poczekaj, aż znowu zawrze.'], ['go', 'Przykryj garnek i gotuj 20 minut', 'Zakryj garnek szczelnie pokrywką i zmniejsz ogień do najmniejszego. Po 15 minutach uchyl pokrywkę na kilka sekund. Jeśli ryż jest twardy, a wody nie widać, dolej trochę z zapasu i od razu zamknij.'], S('10 minut'), W] },
       { name: 'Gołąbki i farsz', about: 'Niedogotowany, dojdzie w sosie. Także do zapiekanek.', stats: [LOTS[0], time('10 min', 'bez pokrywki'), LOTS[1]],
-        steps: [P('1 raz'), BOIL, ['go', 'Gotuj 10 minut', 'Bez pokrywki. Ma być półtwardy.'], ['od', 'Odcedź i wystudź', 'Resztę wody weźmie z sosu i farszu.']] },
+        steps: [P('1 raz'), O, BOIL, COOK('10 minut', 'Ziarno ma być w środku jeszcze twardawe.'), POUR(''), ['st', 'Wystudź ryż i dodaj do farszu', 'Rozłóż ryż na talerzu, żeby szybko ostygł. Zimny wymieszaj z surowym farszem. Zmięknie do końca, gdy danie będzie się dusić lub piec w sosie.']] },
     ] },
   { id: 'brazowy', name: 'Brązowy', about: 'Pełnoziarnisty i sprężysty.', grain: ['mid', '#b98a55', '#6b4a22'],
     best: 'b', m: plain('1–2 razy', M('8 godzin', true), 220, '30–35 min', '10 minut'), b: plain('1–2 razy', null, 250, '40–45 min', '10 minut'),
     dishes: [
       { name: 'Do sałatki i misek', about: 'Gotowany jak makaron, ziarna są sypkie.', stats: [LOTS[0], time('30–35 min', 'bez pokrywki'), LOTS[1]],
-        steps: [P('1–2 razy'), BOIL, ['go', 'Gotuj 30–35 minut', 'Bez pokrywki, na średnim ogniu.'], ['od', 'Odcedź', 'Dobrze osącz i wsyp z powrotem do garnka.'], ['st', 'Odstaw na 10 minut', 'Pod pokrywką, bez ognia.']] },
+        steps: [P('1–2 razy'), O, BOIL, COOK('30–35 minut', 'Ryż ma być cały czas przykryty wodą, w razie potrzeby dolej wrzątku.'), POUR('Wsyp ryż z powrotem do pustego, gorącego garnka.'), ['st', 'Zostaw pod pokrywką na 10 minut', 'Zakryj garnek szczelnie i trzymaj go poza ogniem. Ziarna odparują i będą sypkie.'], ['wi', 'Rozluźnij i podaj', 'Przemieszaj ryż widelcem. Do miski nałóż go ciepłego, do sałatki najpierw wystudź na talerzu.']] },
     ] },
   { id: 'czerwony', name: 'Czerwony', about: 'Orzechowy w smaku, zostaje jędrny.', grain: ['mid', '#a8412f', '#5e1d12'],
     best: 'm', m: plain('1–2 razy', M('1–2 godziny'), 220, '30 min', '10 minut'), b: plain('1–2 razy', null, 250, '40 min', '10 minut'),
     dishes: [
       { name: 'Do sałatki', about: 'Z dressingiem albo warzywami.', stats: [LOTS[0], time('30–35 min', 'bez pokrywki'), LOTS[1]],
-        steps: [P('1–2 razy'), BOIL, ['go', 'Gotuj 30–35 minut', 'Bez pokrywki, na średnim ogniu.'], ['od', 'Odcedź', 'Wymieszaj z dressingiem, póki ciepły.']] },
+        steps: [P('1–2 razy'), O, BOIL, COOK('30–35 minut', 'Ryż ma być cały czas przykryty wodą, w razie potrzeby dolej wrzątku.'), POUR(''), ['wi', 'Wymieszaj z dressingiem', 'Przełóż ciepły ryż z sitka do miski, polej dressingiem i wymieszaj. Warzywa dodaj, gdy ostygnie.']] },
     ] },
   { id: 'czarny', name: 'Czarny', about: 'Twarda łuska, barwi potrawę na fioletowo.', grain: ['mid', '#33233c', '#160c1b'],
     best: 'm', m: plain('1 raz', M('4–8 godzin', true), 190, '30 min', '10 minut'), b: plain('1 raz', null, 250, '45–50 min', '10 minut'),
     dishes: [
       { name: 'Deser kokosowy', about: 'Kremowy, na ciepło.', stats: [water(300), time('45 min'), ['Mleko kokosowe', '[100 ml]', ''], ['Sól', '[1.5 g]', ''], ['Cukier', 'do smaku', '']],
-        steps: [P('1 raz'), M('4–8 godzin', true), ['od', 'Odcedź', 'Dobrze osącz na sitku.'], ['za', 'Zagotuj', 'Wlej [300 ml] wody i doprowadź do wrzenia.'], G('45 minut'), ['wi', 'Wmieszaj mleko', 'Dodaj [100 ml] mleka kokosowego, [1.5 g] soli i cukier. Podgrzewaj, mieszając, aż zgęstnieje.']] },
+        steps: [P('1 raz'), M('4–8 godzin', true), O, Z(300, ', bez soli i masła'), G('45 minut'), ['wi', 'Dodaj mleko kokosowe', 'Zdejmij pokrywkę i nie odlewaj wody, która została. Wlej do garnka z ryżem [100 ml] mleka kokosowego, dodaj [1.5 g] soli i cukier do smaku.'], ['za', 'Zagęść na małym ogniu', 'Podgrzewaj bez pokrywki 5–10 minut i mieszaj po dnie, aż deser będzie kremowy. Podawaj ciepły.']] },
     ] },
   { id: 'dziki', name: 'Dziki', about: 'Długie, ciemne ziarna. Gotuje się najdłużej.', grain: ['long', '#4b3a2a', '#21170d'],
     best: 'b', m: plain('1–2 razy', M('8 godzin', true), 330, '30–45 min', '10 minut', DRAIN), b: plain('1–2 razy', null, 400, '45–55 min', '10 minut', DRAIN),
     dishes: [
-      { name: 'Mieszanka z białym', about: 'Do farszu i jako dodatek. Biały ugotuj osobno.', stats: [water(400), time('45–55 min'), salt, butter],
-        steps: [P('1–2 razy'), O, Z(400), G('45–55 minut'), ['od', 'Odlej nadmiar wody', 'Ryż jest gotowy, gdy ziarna zaczynają pękać.'], ['wi', 'Wymieszaj z białym', 'Oba ugotowane osobno, bo dziki potrzebuje około trzy razy więcej czasu.']] },
+      { name: 'Mieszanka z białym', about: 'Do farszu i jako dodatek.', stats: [water(400), time('45–55 min'), salt, butter],
+        steps: [P('1–2 razy'), O, Z(400), G('45–55 minut'), ['za', 'Ugotuj biały ryż w drugim garnku', 'Zacznij około 30 minut po dzikim, według przepisu klasycznego z zakładki „Biały”. Gotuj je osobno, bo dziki potrzebuje około trzy razy więcej czasu.']].concat(DRAIN, [['wi', 'Wymieszaj oba ryże', 'Przełóż ugotowany biały i dziki do jednej miski i delikatnie przemieszaj widelcem.']]) },
     ] },
 ];
 class Component extends DCLogic {
@@ -243,16 +218,12 @@ class Component extends DCLogic {
       return String(Math.round(v * g / 100 / by) * by).replace('.', ',') + '\u00a0' + u;
     };
     const fill = (t) => t.replace(/\[([\d.]+) (ml|g)\]/g, (_, v, u) => amount(Number(v), u));
-    const isCompare = st.rice === 'porownanie';
     const rice = RICE.find((r) => r.id === st.rice) || RICE[0];
     const soak = rice.m && rice.b ? (st.soak || rice.best) : rice.best;
-    const classic = st.dish === 0;
-    const recipe = classic ? rice[soak] : rice.dishes[st.dish - 1];
+    const plainFirst = !!rice.best;
+    const classic = plainFirst && st.dish === 0;
+    const recipe = classic ? rice[soak] : rice.dishes[st.dish - (plainFirst ? 1 : 0)];
     const both = classic && !!(rice.m && rice.b);
-    const compare = {};
-    RICE.forEach((r) => ['m', 'b'].forEach((k) => {
-      if (r[k] && r[k].stats[0][1][0] === '[') compare[r.id + '_' + k] = fill(r[k].stats[0][1]);
-    }));
     const step = (d) => () => this.setState({ raw: String(Math.max(50, Math.min(2000, g + d))) });
     return {
       raw: st.raw,
@@ -260,9 +231,8 @@ class Component extends DCLogic {
       minus: step(-50), plus: step(50),
       rices: RICE.map((r) => ({ name: r.name, on: r.id === st.rice, shape: '#g-' + r.grain[0], fill: r.grain[1], line: r.grain[2],
         pick: () => this.setState({ rice: r.id, dish: 0, soak: null }) })),
-      isCompare, isRecipe: !isCompare, pickCompare: () => this.setState({ rice: 'porownanie' }),
       riceName: rice.name, riceAbout: rice.about,
-      options: ['Klasyczny'].concat(rice.dishes.map((d) => d.name)).map((name, i) => ({ name, on: i === st.dish, pick: () => this.setState({ dish: i }) })),
+      options: (plainFirst ? ['Klasyczny'] : []).concat(rice.dishes.map((d) => d.name)).map((name, i) => ({ name, on: i === st.dish, pick: () => this.setState({ dish: i }) })),
       title: classic ? 'Klasyczny' : recipe.name,
       about: classic ? 'Zwykły ryż, jako dodatek do dania.' : recipe.about,
       both, soakOn: soak === 'm', dryOn: soak === 'b',
@@ -272,7 +242,6 @@ class Component extends DCLogic {
       stats: recipe.stats.map((s) => ({ label: s[0], value: fill(s[1]), note: s[2] })),
       steps: recipe.steps.map((s, i) => ({ icon: '#i-' + s[0], title: (i + 1) + '. ' + s[1], text: fill(s[2]) })),
       forGrams: g + '\u00a0g',
-      c: compare,
     };
   }
 }
@@ -303,7 +272,7 @@ function build(node, scope, out) {
 const app = new Component();
 const root = document.getElementById('app');
 const start = location.hash.slice(1);
-if (start === 'porownanie' || RICE.some((r) => r.id === start)) app.state.rice = start;
+if (RICE.some((r) => r.id === start)) app.state.rice = start;
 function draw() {
   const next = document.createDocumentFragment();
   document.getElementById('widok').content.childNodes.forEach((n) => build(n, app.renderVals(), next));
