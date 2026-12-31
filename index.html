@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ściągawka gotowania ryżu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#f3f7f2}
+a{color:#17603f}a:hover{color:#0d3d28}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border-radius:16px;background:#fff}
+.t th,.t td{text-align:left;vertical-align:top;padding:16px 18px;font-weight:400}
+.t thead th{background:#12382a;color:#fff;font-weight:700;font-size:17px;vertical-align:middle}
+.t tbody th,.t tbody td{border-bottom:1px solid #d5e0d6}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t .m{background:#e4f0fa}.t .s{background:#fdf3d3}
+.n{font-weight:700;font-size:19px;line-height:1.2}
+.d{font-size:14px;line-height:1.35;color:#4a5f54;margin-top:3px}
+.w{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.w b{font-size:24px;line-height:1.1;white-space:nowrap}
+.w>span{font-size:15px;color:#3d5147;white-space:nowrap}
+.l{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:15px;font-weight:600}
+.l span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p{display:inline-block;margin-top:8px;background:#12382a;color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div style="box-sizing: border-box; min-height: 100%; background: #f3f7f2; color: #12281e; font-family: Figtree, system-ui, sans-serif; padding: 48px clamp(16px, 4vw, 56px)">
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<symbol id="i-pl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 3v4M12 2v5M16 3v4"></path></symbol>
+<symbol id="i-mo" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></symbol>
+<symbol id="i-od" viewBox="0 0 24 24"><path d="M2 8h20M4 8a8 8 0 0 0 16 0M9 19v2M12 19v3M15 19v2M9 11h.01M12 12h.01M15 11h.01"></path></symbol>
+<symbol id="i-za" viewBox="0 0 24 24"><path d="M4 11h16v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM2 13h2M20 13h2M9 3c-1 2 1 3 0 5M15 3c-1 2 1 3 0 5"></path></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM3 8h18M12 8V5M10 5h4M2 13h3M19 13h3"></path></symbol>
+<symbol id="i-st" viewBox="0 0 24 24"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"></path></symbol>
+<symbol id="i-wi" viewBox="0 0 24 24"><path d="M8 3v5a4 4 0 0 0 8 0V3M12 3v18"></path></symbol>
+</svg>
+<div style="max-width: 1168px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="flex: 1 1 420px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(38px, 5.4vw, 64px); line-height: 1; letter-spacing: -0.02em">Jak ugotować ryż</h1>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.45; max-width: 540px; color: #324a3e">Wpisz, ile masz suchego ryżu. Tabela pokaże, ile dać wody i jak długo gotować, z moczeniem albo bez.</p>
+</div>
+<div>
+<label for="gramy" style="display: block; font-size: 16px; font-weight: 700; margin-bottom: 8px">Suchy ryż w gramach</label>
+<div style="display: flex; gap: 8px">
+<button type="button" aria-label="Odejmij 50 gramów" id="minus" style="width: 56px; height: 56px; border: 0; border-radius: 12px; background: #12382a; color: #fff; font: 700 26px Figtree, sans-serif; cursor: pointer">−</button>
+<input id="gramy" type="number" min="50" max="2000" step="50" value="200" inputmode="numeric" style="box-sizing: border-box; width: 128px; height: 56px; border: 2px solid #12382a; border-radius: 12px; background: #fff; color: #12281e; text-align: center; font: 700 26px Figtree, sans-serif">
+<button type="button" aria-label="Dodaj 50 gramów" id="plus" style="width: 56px; height: 56px; border: 0; border-radius: 12px; background: #12382a; color: #fff; font: 700 26px Figtree, sans-serif; cursor: pointer">+</button>
+</div>
+</div>
+</div>
+
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 940px">
+<thead><tr>
+<th scope="col" style="width: 27%">Ryż</th>
+<th scope="col" style="width: 13%">Płukanie</th>
+<th scope="col" style="width: 25%">Z moczeniem</th>
+<th scope="col" style="width: 23%">Bez moczenia</th>
+<th scope="col" style="width: 12%">Odstaw</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#f4ecd6" stroke="#8f8259"><rect x="1" y="5" width="36" height="6" rx="3"></rect><rect x="41" y="5" width="36" height="6" rx="3"></rect></g></svg><div class="n">Basmati</div><div class="d">Długi, sypki, do curry</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>3–4 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="150">300</span> ml</b><span>1 : 1,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>20–30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>10–12 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="w"><b><span data-per100="175">350</span> ml</b><span>1 : 1,4</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#fbf8ee" stroke="#8f8259"><rect x="1" y="4.500" width="29" height="7" rx="3.500"></rect><rect x="34" y="4.500" width="29" height="7" rx="3.500"></rect></g></svg><div class="n">Jaśminowy</div><div class="d">Pachnący, lekko klejący</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>2–3 razy</span></div></td>
+<td class="m"><div style="font-size: 16px; line-height: 1.4">Nie trzeba, łatwo się rozkleja</div></td>
+<td class="s"><div class="w"><b><span data-per100="155">310</span> ml</b><span>1 : 1,25</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12–15 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#ffffff" stroke="#7d8a82"><rect x="1" y="4.500" width="30" height="7" rx="3.500"></rect><rect x="35" y="4.500" width="30" height="7" rx="3.500"></rect></g></svg><div class="n">Biały długoziarnisty</div><div class="d">Zwykły, do obiadu</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>2–3 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="165">330</span> ml</b><span>1 : 1,3</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div></td>
+<td class="s"><div class="w"><b><span data-per100="190">380</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15–18 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#ffffff" stroke="#7d8a82"><ellipse cx="10" cy="8" rx="9" ry="6"></ellipse><ellipse cx="32" cy="8" rx="9" ry="6"></ellipse><ellipse cx="54" cy="8" rx="9" ry="6"></ellipse></g></svg><div class="n">Do sushi</div><div class="d">Krótki, klejący</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>4–5 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="135">270</span> ml</b><span>1 : 1,1</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="w"><b><span data-per100="150">300</span> ml</b><span>1 : 1,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>15 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#efc969" stroke="#8a6414"><rect x="1" y="4" width="28" height="8" rx="4"></rect><rect x="33" y="4" width="28" height="8" rx="4"></rect></g></svg><div class="n">Parboiled</div><div class="d">Podgotowany parą, nie skleja się</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1 raz</span></div></td>
+<td class="m"><div style="font-size: 16px; line-height: 1.4">Nie trzeba, niewiele daje</div></td>
+<td class="s"><div class="w"><b><span data-per100="250">500</span> ml</b><span>1 : 2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>20 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>5 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#b98a55" stroke="#6b4a22"><rect x="1" y="4" width="27" height="8" rx="4"></rect><rect x="32" y="4" width="27" height="8" rx="4"></rect></g></svg><div class="n">Brązowy</div><div class="d">Pełnoziarnisty, sprężysty</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="220">440</span> ml</b><span>1 : 1,75</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–35 min</span></div></td>
+<td class="s"><div class="w"><b><span data-per100="250">500</span> ml</b><span>1 : 2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40–45 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#a8412f" stroke="#5e1d12"><rect x="1" y="4" width="26" height="8" rx="4"></rect><rect x="31" y="4" width="26" height="8" rx="4"></rect></g></svg><div class="n">Czerwony</div><div class="d">Orzechowy, zostaje jędrny</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="220">440</span> ml</b><span>1 : 1,75</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>1–2 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="w"><b><span data-per100="250">500</span> ml</b><span>1 : 2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#33233c" stroke="#160c1b"><rect x="1" y="4" width="23" height="8" rx="4"></rect><rect x="28" y="4" width="23" height="8" rx="4"></rect></g></svg><div class="n">Czarny</div><div class="d">Twarda łuska, barwi na fioletowo</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1 raz</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="190">380</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>4–8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="w"><b><span data-per100="250">500</span> ml</b><span>1 : 2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–50 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+<tr>
+<th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#4b3a2a" stroke="#21170d"><rect x="1" y="6" width="36" height="4" rx="2"></rect><rect x="41" y="6" width="36" height="4" rx="2"></rect></g></svg><div class="n">Dziki</div><div class="d">Gotowy, gdy ziarna pękają. Nadmiar wody odlej</div></th>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
+<td class="m"><div class="w"><b><span data-per100="330">660</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–45 min</span></div></td>
+<td class="s"><div class="w"><b><span data-per100="400">800</span> ml</b><span>1 : 3</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–55 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div style="font-size: 17px; line-height: 1.5; max-width: 820px"><b>Jak czytać proporcje.</b> Duża liczba to woda w mililitrach na wpisaną wagę ryżu. Zapis 1 : 1,2 dotyczy odmierzania szklanką: 1 szklanka suchego ryżu na 1,2 szklanki wody. Nie używaj go do gramów, bo szklanka 250 ml mieści tylko około 200 g ryżu.</div>
+
+<div>
+<h2 style="margin: 0 0 18px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Po kolei, czyli legenda ikon</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 28px; font-size: 16px; line-height: 1.45">
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-pl"></use></svg><div class="n" style="margin: 6px 0 4px">1. Płucz</div>Zalej zimną wodą, zamieszaj ręką, odlej. Powtórz tyle razy, ile w tabeli.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-mo"></use></svg><div class="n" style="margin: 6px 0 4px">2. Mocz</div>Zostaw w świeżej, zimnej wodzie. Bez moczenia pomiń ten krok. Dłużej niż 2 godziny mocz w lodówce.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-od"></use></svg><div class="n" style="margin: 6px 0 4px">3. Odcedź</div>Dobrze osącz na sitku, żeby nie dolać wody do odmierzonej porcji.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-za"></use></svg><div class="n" style="margin: 6px 0 4px">4. Zagotuj</div>Wlej odmierzoną wodę, dodaj szczyptę soli i doprowadź do wrzenia. Ryż do sushi gotuj bez soli.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-go"></use></svg><div class="n" style="margin: 6px 0 4px">5. Gotuj pod pokrywką</div>Skręć ogień na najmniejszy i licz czas od tej chwili. Nie podnoś pokrywki.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-st"></use></svg><div class="n" style="margin: 6px 0 4px">6. Odstaw</div>Wyłącz ogień i zostaw ryż pod pokrywką, żeby doszedł w parze.</li>
+<li><svg class="i" style="width: 34px; height: 34px" aria-hidden="true"><use href="#i-wi"></use></svg><div class="n" style="margin: 6px 0 4px">7. Rozluźnij</div>Przemieszaj delikatnie widelcem i podawaj.</li>
+</ol>
+</div>
+
+<div style="background: #12382a; color: #fff; border-radius: 16px; padding: 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 36px; font-size: 16px; line-height: 1.5">
+<div><b>Za twardy?</b> Dolej 2–3 łyżki wrzątku, przykryj i gotuj jeszcze 3–5 minut.</div>
+<div><b>Za mokry?</b> Zdejmij pokrywkę i odparuj minutę lub dwie na małym ogniu. Następnym razem daj trochę mniej wody.</div>
+<div><b>Zostało?</b> Schłodź w ciągu godziny, trzymaj w lodówce i zjedz następnego dnia, dobrze podgrzany.</div>
+</div>
+
+<div style="font-size: 15px; line-height: 1.5; color: #3d5147">To wartości wyjściowe do garnka z dobrze dopasowaną pokrywką. Przy małej porcji i luźnej pokrywce wody ucieka więcej.</div>
+</div>
+</div>
+<script>
+const inp = document.getElementById('gramy');
+const grams = () => { const n = parseInt(inp.value, 10); return n > 0 ? Math.min(n, 2000) : 0; };
+const update = () => document.querySelectorAll('[data-per100]').forEach((el) => {
+  el.textContent = Math.round(el.dataset.per100 * grams() / 500) * 5;
+});
+const step = (d) => { inp.value = Math.max(50, Math.min(2000, grams() + d)); update(); };
+inp.addEventListener('input', update);
+document.getElementById('minus').addEventListener('click', () => step(-50));
+document.getElementById('plus').addEventListener('click', () => step(50));
+update();
+</script>
+</body>
+</html>
