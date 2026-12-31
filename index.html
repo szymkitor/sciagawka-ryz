@@ -17,9 +17,10 @@ a{color:#17603f}a:hover{color:#0d3d28}
 .n{font-weight:700;font-size:19px;line-height:1.2}
 .d{font-size:14px;line-height:1.35;color:#4a5f54;margin-top:3px}
 .w{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.w .i{width:24px;height:24px;align-self:center;margin-right:-2px}
 .w b{font-size:24px;line-height:1.1;white-space:nowrap}
 .w>span{font-size:15px;color:#3d5147;white-space:nowrap}
-.l{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:15px;font-weight:600}
+.l{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:8px;font-size:15px;font-weight:600}
 .l span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p{display:inline-block;margin-top:8px;background:#12382a;color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
@@ -30,10 +31,10 @@ a{color:#17603f}a:hover{color:#0d3d28}
 .t tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:8px solid #f3f7f2}
 .t tbody th,.t tbody td{padding:14px;border-bottom:0}
 .t tbody th{grid-column:1/-1;padding-bottom:4px}
-.t tbody td:nth-of-type(1){order:1}.t tbody td:nth-of-type(4){order:2}
-.t tbody td.m,.t tbody td.s{order:3}
+.t tbody td:nth-of-type(1){order:1;grid-column:1/-1}.t tbody td:nth-of-type(4){order:3;grid-column:1/-1}
+.t tbody td.m,.t tbody td.s{order:2}
 .t tbody td::before{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-.t tbody td:nth-of-type(1)::before{content:"Płukanie"}.t tbody td:nth-of-type(4)::before{content:"Odstaw"}
+.t tbody td:nth-of-type(1)::before{content:"Płukanie"}.t tbody td:nth-of-type(4)::before{content:"Na koniec"}
 .t td.m::before{content:"Z moczeniem"}.t td.s::before{content:"Bez moczenia"}
 }
 </style>
@@ -74,71 +75,71 @@ a{color:#17603f}a:hover{color:#0d3d28}
 <th scope="col" style="width: 13%">Płukanie</th>
 <th scope="col" style="width: 25%">Z moczeniem</th>
 <th scope="col" style="width: 23%">Bez moczenia</th>
-<th scope="col" style="width: 12%">Odstaw</th>
+<th scope="col" style="width: 12%">Na koniec</th>
 </tr></thead>
 <tbody>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#f4ecd6" stroke="#8f8259"><rect x="1" y="5" width="36" height="6" rx="3"></rect><rect x="41" y="5" width="36" height="6" rx="3"></rect></g></svg><div class="n">Basmati</div><div class="d">Długi, sypki, do curry</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>3–4 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="150">150</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>20–30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>10–12 min</span></div><div class="p">Polecane</div></td>
-<td class="s"><div class="w"><b><span data-per100="175">175</span> ml</b><span>1 : 1,75</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>20–30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="150">150</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>10–12 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="175">175</span> ml</b><span>1 : 1,75</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#fbf8ee" stroke="#8f8259"><rect x="1" y="4.500" width="29" height="7" rx="3.500"></rect><rect x="34" y="4.500" width="29" height="7" rx="3.500"></rect></g></svg><div class="n">Jaśminowy</div><div class="d">Pachnący, lekko klejący</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>2–3 razy</span></div></td>
 <td class="m"><div style="font-size: 16px; line-height: 1.4">Nie trzeba, łatwo się rozkleja</div></td>
-<td class="s"><div class="w"><b><span data-per100="125">125</span> ml</b><span>1 : 1,25</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12–15 min</span></div><div class="p">Polecane</div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="125">125</span> ml</b><span>1 : 1,25</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12–15 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#ffffff" stroke="#7d8a82"><rect x="1" y="4.500" width="30" height="7" rx="3.500"></rect><rect x="35" y="4.500" width="30" height="7" rx="3.500"></rect></g></svg><div class="n">Biały długoziarnisty</div><div class="d">Zwykły, do obiadu</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>2–3 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="165">165</span> ml</b><span>1 : 1,65</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div></td>
-<td class="s"><div class="w"><b><span data-per100="190">190</span> ml</b><span>1 : 1,9</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15–18 min</span></div><div class="p">Polecane</div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="165">165</span> ml</b><span>1 : 1,65</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="190">190</span> ml</b><span>1 : 1,9</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15–18 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#ffffff" stroke="#7d8a82"><ellipse cx="10" cy="8" rx="9" ry="6"></ellipse><ellipse cx="32" cy="8" rx="9" ry="6"></ellipse><ellipse cx="54" cy="8" rx="9" ry="6"></ellipse></g></svg><div class="n">Do sushi</div><div class="d">Krótki, klejący</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>4–5 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="135">135</span> ml</b><span>1 : 1,35</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div><div class="p">Polecane</div></td>
-<td class="s"><div class="w"><b><span data-per100="150">150</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>15 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>30 min</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="135">135</span> ml</b><span>1 : 1,35</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>12 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="150">150</span> ml</b><span>1 : 1,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>15 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>15 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#efc969" stroke="#8a6414"><rect x="1" y="4" width="28" height="8" rx="4"></rect><rect x="33" y="4" width="28" height="8" rx="4"></rect></g></svg><div class="n">Parboiled</div><div class="d">Podgotowany parą, nie skleja się</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1 raz</span></div></td>
 <td class="m"><div style="font-size: 16px; line-height: 1.4">Nie trzeba, niewiele daje</div></td>
-<td class="s"><div class="w"><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>20 min</span></div><div class="p">Polecane</div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>5 min</span></div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>20 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>5 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#b98a55" stroke="#6b4a22"><rect x="1" y="4" width="27" height="8" rx="4"></rect><rect x="32" y="4" width="27" height="8" rx="4"></rect></g></svg><div class="n">Brązowy</div><div class="d">Pełnoziarnisty, sprężysty</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="220">220</span> ml</b><span>1 : 2,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–35 min</span></div></td>
-<td class="s"><div class="w"><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40–45 min</span></div><div class="p">Polecane</div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="220">220</span> ml</b><span>1 : 2,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–35 min</span></div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40–45 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#a8412f" stroke="#5e1d12"><rect x="1" y="4" width="26" height="8" rx="4"></rect><rect x="31" y="4" width="26" height="8" rx="4"></rect></g></svg><div class="n">Czerwony</div><div class="d">Orzechowy, zostaje jędrny</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="220">220</span> ml</b><span>1 : 2,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>1–2 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
-<td class="s"><div class="w"><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40 min</span></div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>1–2 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="220">220</span> ml</b><span>1 : 2,2</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>40 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#33233c" stroke="#160c1b"><rect x="1" y="4" width="23" height="8" rx="4"></rect><rect x="28" y="4" width="23" height="8" rx="4"></rect></g></svg><div class="n">Czarny</div><div class="d">Twarda łuska, barwi na fioletowo</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1 raz</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="190">190</span> ml</b><span>1 : 1,9</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>4–8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
-<td class="s"><div class="w"><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–50 min</span></div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>4–8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="190">190</span> ml</b><span>1 : 1,9</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30 min</span></div><div class="p">Polecane</div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="250">250</span> ml</b><span>1 : 2,5</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–50 min</span></div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 <tr>
 <th scope="row"><svg width="78" height="16" viewBox="0 0 78 16" aria-hidden="true"><g fill="#4b3a2a" stroke="#21170d"><rect x="1" y="6" width="36" height="4" rx="2"></rect><rect x="41" y="6" width="36" height="4" rx="2"></rect></g></svg><div class="n">Dziki</div><div class="d">Gotowy, gdy ziarna pękają. Nadmiar wody odlej</div></th>
 <td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-pl"></use></svg>1–2 razy</span></div></td>
-<td class="m"><div class="w"><b><span data-per100="330">330</span> ml</b><span>1 : 3,3</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–45 min</span></div></td>
-<td class="s"><div class="w"><b><span data-per100="400">400</span> ml</b><span>1 : 4</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–55 min</span></div><div class="p">Polecane</div></td>
-<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span></div></td>
+<td class="m"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-mo"></use></svg>8 godz.</span><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="330">330</span> ml</b><span>1 : 3,3</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>30–45 min</span></div></td>
+<td class="s"><div class="l" style="margin: 0 0 8px"><span><svg class="i" aria-hidden="true"><use href="#i-od"></use></svg>odcedź</span></div><div class="w"><svg class="i" aria-hidden="true"><use href="#i-za"></use></svg><b><span data-per100="400">400</span> ml</b><span>1 : 4</span></div><div class="l"><span><svg class="i" aria-hidden="true"><use href="#i-go"></use></svg>45–55 min</span></div><div class="p">Polecane</div></td>
+<td><div class="l" style="margin: 0"><span><svg class="i" aria-hidden="true"><use href="#i-st"></use></svg>10 min</span><span><svg class="i" aria-hidden="true"><use href="#i-wi"></use></svg>rozluźnij</span></div></td>
 </tr>
 </tbody>
 </table>
