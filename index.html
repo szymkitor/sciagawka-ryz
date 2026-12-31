@@ -23,6 +23,19 @@ a{color:#17603f}a:hover{color:#0d3d28}
 .l span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p{display:inline-block;margin-top:8px;background:#12382a;color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
+@media (max-width:760px){
+.t{min-width:0!important}
+.t,.t tbody{display:block}
+.t thead{display:none}
+.t tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:8px solid #f3f7f2}
+.t tbody th,.t tbody td{padding:14px;border-bottom:0}
+.t tbody th{grid-column:1/-1;padding-bottom:4px}
+.t tbody td:nth-of-type(1){order:1}.t tbody td:nth-of-type(4){order:2}
+.t tbody td.m,.t tbody td.s{order:3}
+.t tbody td::before{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.t tbody td:nth-of-type(1)::before{content:"Płukanie"}.t tbody td:nth-of-type(4)::before{content:"Odstaw"}
+.t td.m::before{content:"Z moczeniem"}.t td.s::before{content:"Bez moczenia"}
+}
 </style>
 </head>
 <body>
