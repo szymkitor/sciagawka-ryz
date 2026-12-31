@@ -1,3 +1,5 @@
 # Ściągawka gotowania ryżu
 
-Jedna strona HTML: proporcje wody, czasy i kroki dla dziewięciu rodzajów ryżu, z moczeniem i bez. Otwórz `index.html` w przeglądarce.
+https://szymkitor.github.io/sciagawka-ryz/
+
+Wybierz ryż, potem klasyczny albo konkretne danie. Woda, sól i masło przeliczają się na wpisaną wagę. Całość jest w `index.html`.
